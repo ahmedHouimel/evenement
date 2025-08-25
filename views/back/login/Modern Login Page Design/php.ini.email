@@ -1,0 +1,75 @@
+# Configuration PHP pour l'envoi d'emails dans XAMPP
+# Copiez ces lignes dans votre fichier php.ini de XAMPP
+
+# ====================================
+# CONFIGURATION EMAIL PHP
+# ====================================
+
+# Activer l'envoi d'emails
+sendmail_path = "C:\xampp\sendmail\sendmail.exe -t"
+
+# Configuration SMTP
+SMTP = localhost
+smtp_port = 25
+
+# Configuration sendmail
+sendmail_from = noreply@cinema.com
+
+# ====================================
+# ALTERNATIVE : Utiliser Gmail SMTP
+# ====================================
+
+# Si vous voulez utiliser Gmail :
+# SMTP = smtp.gmail.com
+# smtp_port = 587
+# sendmail_from = votreemail@gmail.com
+
+# ====================================
+# ÉTAPES POUR CONFIGURER XAMPP
+# ====================================
+
+# 1. Ouvrir le fichier php.ini :
+# C:\xampp\php\php.ini
+
+# 2. Chercher et modifier ces lignes :
+# sendmail_path = "C:\xampp\sendmail\sendmail.exe -t"
+# SMTP = localhost
+# smtp_port = 25
+
+# 3. Configurer sendmail :
+# C:\xampp\sendmail\sendmail.ini
+
+# 4. Redémarrer Apache dans XAMPP
+
+# ====================================
+# CONFIGURATION SENDMAIL.INI
+# ====================================
+
+# Dans C:\xampp\sendmail\sendmail.ini :
+# [sendmail]
+# smtp_server=smtp.gmail.com
+# smtp_port=587
+# error_logfile=error.log
+# debug_logfile=debug.log
+# auth_username=votreemail@gmail.com
+# auth_password=votre_mot_de_passe_app
+# force_sender=votreemail@gmail.com
+# hostname=localhost
+
+# ====================================
+# TEST DE CONFIGURATION
+# ====================================
+
+# Créez un fichier test_email.php :
+# <?php
+# $to = "votreemail@test.com";
+# $subject = "Test Email";
+# $message = "Ceci est un test d'envoi d'email";
+# $headers = "From: noreply@cinema.com";
+# 
+# if(mail($to, $subject, $message, $headers)) {
+#     echo "Email envoyé avec succès !";
+# } else {
+#     echo "Échec de l'envoi d'email";
+# }
+# ?>
